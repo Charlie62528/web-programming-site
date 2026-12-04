@@ -17,7 +17,7 @@
 
 <h2>Engineering Student Profile</h2>
 <p>Complete this form to provide information about your academic background, technical skills, internship experience, and Final Year Project preferences.</p>
-
+<p class="required-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
 
 <form method="post" 
       action="{{ url_for('profile_validated') }}" 
@@ -30,7 +30,7 @@
   <fieldset>
     <legend>1. Personal Information</legend>
 
-<label for="student_id">Student ID:</label>
+<label for="student_id">Student ID: <span class="required-marker" aria-hidden="true">*</span></label>
   <input
    type="text"
    id="student_id"
@@ -40,17 +40,17 @@
    required>
   {{ err('student_id') }} <br>
 
-<label for="fullname">Full Name:</label>
+<label for="fullname">Full Name: <span class="required-marker" aria-hidden="true">*</span></label>
 <input type="text" id="fullname" name="fullname" placeholder="First name and last name" value="{{ data.get('fullname', '') }}" required> {{ err('fullname') }} <br>
 
-<label for="email">USEK Email:</label>
+<label for="email">USEK Email: <span class="required-marker" aria-hidden="true">*</span></label>
 <input type="email" id="email" name="email" placeholder="student@net.usek.edu.lb" value="{{ data.get('email', '') }}" required> {{ err('email') }} <br>
 
 <label for="phone">Mobile Number:</label>
 <input type="tel" id="phone" name="phone" placeholder="+961 70 123456" pattern="\+961 [0-9]{2} [0-9]{6}" value="{{ data.get('phone','') }}" > {{ err('phone') }} <br>
 
 <label for="birthdate">Date of Birth:</label>
-<input type="date" id="birthdate" name="birthdate"  placeholder="dd/mm/yyyy" value="{{ data.get('birthdate', '') }}" required> {{ err('birthdate') }} <br>
+<input type="date" id="birthdate" name="birthdate"  placeholder="dd/mm/yyyy" value="{{ data.get('birthdate', '') }}"> {{ err('birthdate') }} <br>
 
 <label for="portfolio">GitHub:</label>
 <input type="url" id="portfolio" name="portfolio" placeholder="https://github.com/username" value="{{ data.get('portfolio', '') }}"> {{ err('portfolio') }} <br>
@@ -63,7 +63,7 @@
 <fieldset>
 <legend>2. Academic Information</legend>
 
-<label for="major">Engineering Major:</label>
+<label for="major">Engineering Major: <span class="required-marker" aria-hidden="true">*</span></label>
  <select id="major" name="major" required>
   <option value="">-- Select your major --</option>
 
@@ -96,7 +96,7 @@ data.get('major')=='telecommunications' %}selected{% endif
 <input type="number" id="credits" name="credits" min="0" max="148" value="{{ data.get('credits', '') }}" > {{ err('credits') }} <br>
 
 <fieldset>
-    <legend>Expected Graduation</legend>
+    <legend>Expected Graduation <span class="required-marker" aria-hidden="true">*</span></legend>
 
     {% for value, label in [
     ('spring', 'Spring'),

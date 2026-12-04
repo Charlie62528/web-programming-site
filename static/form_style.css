@@ -55,6 +55,15 @@ main > form label {
   font-weight: 600;
 }
 
+.required-note {
+  color: var(--color-text-muted);
+}
+
+.required-marker {
+  color: var(--color-highlight);
+  font-weight: 800;
+}
+
 main > form .checkbox-option {
   display: inline-flex;
   align-items: center;
