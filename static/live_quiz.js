@@ -152,17 +152,34 @@ for(let i = 0 ; i< total ; i++)
 // SUBMIT QUIZ
 // ======================================================
  async function submitQuiz() {
-  const score = await calculateScore();
-  const percentage = calculatePercentage(score);
-  const message = getPerformanceMessage(percentage);
-  const correction =  await buildCorrection();
-  showResults(score, percentage, message, correction);
+  const loading = document.getElementById("loading");
+  const submitButton = document.querySelector("#quizPanel .submit");
+  const error = document.getElementById("resultError");
+  loading.textContent = "Calculating your results…";
+  loading.hidden = false;
+  error.hidden = true;
+  submitButton.disabled = true;
+
+  try {
+    const score = await calculateScore();
+    const percentage = calculatePercentage(score);
+    const message = getPerformanceMessage(percentage);
+    const correction = await buildCorrection();
+    showResults(score, percentage, message, correction);
+  } catch (failure) {
+    error.textContent = "Could not calculate the quiz results. " + failure.message;
+    error.hidden = false;
+    submitButton.disabled = false;
+  } finally {
+    loading.hidden = true;
+  }
 }
 
 async function renderQuestion() {
   
 document.getElementById("loading").hidden = false;
 document.getElementById("error").hidden = true;
+document.getElementById("success").hidden = true;
 try {
   const q = await getQuestion(currentQuestion);
 
@@ -214,10 +231,14 @@ try {
     currentQuestion === total - 1;
   document.getElementById("lastBtn").disabled =
     currentQuestion === total - 1;
+  document.getElementById("success").textContent =
+    `Question ${currentQuestion + 1} loaded. Choose an answer to continue.`;
+  document.getElementById("success").hidden = false;
 }
 catch (error) {
   document.getElementById("error").hidden = false;
-  document.getElementById("error").textContent = "Error: " + error.message;
+  document.getElementById("error").textContent =
+    "Could not load the question. " + error.message;
 }
 finally {
   document.getElementById("loading").hidden = true;
@@ -227,20 +248,25 @@ finally {
 // DISPLAY RESULTS
 // ======================================================
 function showResults(score, percentage, message, correction) {
-  document.getElementById("quizPanel").style.display = "none";
-  document.getElementById("resultsPanel").style.display = "block";
+  document.getElementById("quizPanel").hidden = true;
+  const resultsPanel = document.getElementById("resultsPanel");
+  resultsPanel.hidden = false;
   document.getElementById("scoreText").textContent =
     `Score: ${score} / ${total}`;
   document.getElementById("percentageText").textContent =
     `Percentage: ${percentage}%`;
   document.getElementById("performanceText").textContent = message;
   document.getElementById("correction").textContent = correction;
+  document.getElementById("resultsHeading").focus();
 }
 
 // ======================================================
 // START APPLICATION
 // ======================================================
 async function init() {
+  document.getElementById("loading").hidden = false;
+  document.getElementById("error").hidden = true;
+  document.getElementById("success").hidden = true;
   try {
     const response = await fetch("/api/questions/count");
     if (!response.ok)
@@ -248,13 +274,17 @@ async function init() {
 
     const data = await response.json();
     total = data.count;
+    if (!Number.isInteger(total) || total < 1) {
+      throw new Error("No quiz questions are available.");
+    }
 
-     await renderQuestion();}
-
-catch (error) {
+    await renderQuestion();
+  } catch (error) {
     document.getElementById("error").textContent =
-      "Error: " + error.message;
+      "Could not load the quiz. " + error.message;
     document.getElementById("error").hidden = false;
+  } finally {
+    document.getElementById("loading").hidden = true;
   }
 }
 init();

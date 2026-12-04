@@ -9,14 +9,14 @@ Reads the exact field `name` values from the profile form; `skills` and
   .profile { max-width: 860px; }
   .profile-header { border-top: 6px solid {{ data.get('project_color', '#336699') }};
                     padding-top: 1rem; margin-bottom: 1.5rem; }
-  .profile-title { color: {{ data.get('project_color', '#336699') }}; margin: .25rem 0 .5rem; }
+  .profile-title { color: #ffffff; margin: .25rem 0 .5rem; }
   .profile-contact { font-size: .95rem; }
   .profile-contact span { margin-right: 1rem; white-space: nowrap; }
   .profile section { margin-bottom: 1.6rem; }
   .profile h2 { border-bottom: 2px solid {{ data.get('project_color', '#336699') }};
                 display: inline-block; padding-bottom: .15rem; }
   .profile dl { display: grid; grid-template-columns: 220px 1fr; gap: .35rem 1rem; margin: 0; }
-  .profile dt { font-weight: 600; color: #475569; }
+  .profile dt { font-weight: 600; color: #aab4c3; }
   .profile dd { margin: 0; }
   .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 0; }
   .chip { border: 1px solid {{ data.get('project_color', '#336699') }};
@@ -27,19 +27,20 @@ Reads the exact field `name` values from the profile form; `skills` and
 </style>
 {% endblock %} {% block content %}
 <article class="profile">
+  <p class="form-success" role="alert">Profile submitted successfully.</p>
   <header class="profile-header">
     <h1>{{ data.get('fullname') }}</h1>
     {% if data.get('major') %}
     <p class="profile-title">{{ data.get('major') | title }} Engineering</p>
     {% endif %}
     <p class="profile-contact">
-      {% if data.get('student_id') %}<span>🎓 {{ data.get('student_id') }}</span
+      {% if data.get('student_id') %}<span><span aria-hidden="true">🎓</span> <span class="sr-only">Student ID: </span>{{ data.get('student_id') }}</span
       >{% endif %} {% if data.get('email') %}<span
-        >✉ {{ data.get('email') }}</span
+        ><span aria-hidden="true">✉</span> <span class="sr-only">Email: </span>{{ data.get('email') }}</span
       >{% endif %} {% if data.get('phone') %}<span
-        >☎ {{ data.get('phone') }}</span
+        ><span aria-hidden="true">☎</span> <span class="sr-only">Phone: </span>{{ data.get('phone') }}</span
       >{% endif %} {% if data.get('birthdate') %}<span
-        >🎂 {{ data.get('birthdate') }}</span
+        ><span aria-hidden="true">🎂</span> <span class="sr-only">Birth date: </span>{{ data.get('birthdate') }}</span
       >{% endif %}
     </p>
     <p class="profile-contact">
@@ -129,7 +130,7 @@ Reads the exact field `name` values from the profile form; `skills` and
   </section>
 
   {% if data.get('form_version') %}
-  <p style="margin-top: 2rem; color: #64748b; font-size: 0.85rem">
+  <p style="margin-top: 2rem; color: #aab4c3; font-size: 0.85rem">
     Form version {{ data.get('form_version') }} —
     <a href="{{ url_for('submit_profile') }}">edit and resubmit</a>
   </p>

@@ -291,14 +291,16 @@ function renderQuestion() {
 // DISPLAY RESULTS
 // ======================================================
 function showResults(score, percentage, message, correction) {
-  document.getElementById("quizPanel").style.display = "none";
-  document.getElementById("resultsPanel").style.display = "block";
+  document.getElementById("quizPanel").hidden = true;
+  const resultsPanel = document.getElementById("resultsPanel");
+  resultsPanel.hidden = false;
   document.getElementById("scoreText").textContent =
     `Score: ${score} / ${questions.length}`;
   document.getElementById("percentageText").textContent =
     `Percentage: ${percentage}%`;
   document.getElementById("performanceText").textContent = message;
   document.getElementById("correction").textContent = correction;
+  document.getElementById("resultsHeading").focus();
 }
 
 // ======================================================

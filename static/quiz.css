@@ -2,7 +2,7 @@
    Uses the website's existing :root tokens. No HTML or JS edits needed. */
 
 /* Quiz card: narrower than the site layout, with room on small screens. */
-main.container {
+.quiz-container {
     width: min(calc(100% - 2rem), 48rem);
     margin: 2rem auto;
     padding: 1.25rem;
@@ -17,7 +17,7 @@ main.container {
 }
 
 /* Title: centered, responsive, and separated from the question. */
-main.container > h1 {
+.quiz-container > h2 {
     margin: 0 0 1.5rem;
     text-align: center;
     font-size: clamp(1.75rem, 5vw, 2.5rem);
@@ -26,8 +26,8 @@ main.container > h1 {
 
 /* Reset site section cards so the quiz does not have nested moving cards.
    Neither rule sets display: JS still controls which panel is visible. */
-main.container > #quizPanel,
-main.container > #resultsPanel {
+.quiz-container > #quizPanel,
+.quiz-container > #resultsPanel {
     margin: 0;
     padding: 0;
     overflow: visible;
@@ -40,8 +40,8 @@ main.container > #resultsPanel {
 }
 
 /* Remove the site's decorative section stripe inside this quiz only. */
-main.container > #quizPanel::before,
-main.container > #resultsPanel::before {
+.quiz-container > #quizPanel::before,
+.quiz-container > #resultsPanel::before {
     content: none;
 }
 
@@ -58,6 +58,33 @@ main.container > #resultsPanel::before {
     font-weight: 700;
 }
 
+#quizPanel #loading,
+#quizPanel #success,
+#quizPanel #error,
+#quizPanel #resultError {
+    margin: 0 0 1rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+#quizPanel #loading {
+    color: var(--color-text-muted);
+}
+
+#quizPanel #success {
+    color: #dcfce7;
+    background: #14532d;
+    border-color: #4ade80;
+}
+
+#quizPanel #error,
+#quizPanel #resultError {
+    color: #fecaca;
+    background: #451a1a;
+    border-color: #f87171;
+}
+
 /* Question: readable size and enough space above the answer list. */
 #quizPanel #questionText {
     margin: 0 0 1.5rem;
@@ -69,6 +96,10 @@ main.container > #resultsPanel::before {
 #quizPanel #choices {
     display: grid;
     gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
 /* Entire label is clickable; flex keeps the radio next to wrapped text. */
@@ -112,6 +143,11 @@ main.container > #resultsPanel::before {
 #quizPanel button:focus-visible {
     outline: 2px solid var(--color-highlight);
     outline-offset: 3px;
+}
+
+#resultsHeading:focus {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: 4px;
 }
 
 /* Navigation: two columns on phones; four on larger screens. */
@@ -230,7 +266,7 @@ main.container > #resultsPanel::before {
 
 /* Larger screens: more card padding and a single navigation row. */
 @media (min-width: 40rem) {
-    main.container {
+    .quiz-container {
         padding: 2.25rem;
         margin-block: 2.5rem;
     }
@@ -250,4 +286,8 @@ main.container > #resultsPanel::before {
     #quizPanel button:active:not(:disabled) {
         transform: none;
     }
+}
+
+.quiz-container [hidden] {
+    display: none !important;
 }

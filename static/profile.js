@@ -82,12 +82,15 @@ reviewContent.textContent =
 
 form.hidden=true;
 reviewPanel.classList.add("open");
+document.getElementById("reviewAnnouncement").textContent = "Review the information before final submission.";
+reviewPanel.focus();
 });
 
 const editButton=document.querySelector("#editButton");
 editButton.addEventListener("click",function(){
     form.hidden=false;
     reviewPanel.classList.remove("open");
+    document.getElementById("student_id").focus();
 });
 
 const submitButton=document.querySelector("#confirmButton");

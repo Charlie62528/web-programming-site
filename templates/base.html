@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title> {%block title %} My Web Programming Portfolio {% endblock %}</title>
     
     <link rel="stylesheet" 
@@ -11,11 +11,12 @@
 
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
      <a class="site-logo" href="{{ url_for('home') }}" aria-label="Charlie Nadher home">
         CHN
     </a>
   {% block header %}
-    <header>
+    <header class="site-header">
         <h1>Web Programming Portfolio — Charlie Nadher</h1>
         <p>A live site that grows one page or feature every week.</p>
     </header>
@@ -36,7 +37,7 @@
 
 
 
-    <main>
+    <main id="main-content" tabindex="-1">
        {%block content %}{% endblock %}
     </main>
 

@@ -1,30 +1,32 @@
 {% extends "base.html" %} {% block title %} Quiz {% endblock %} {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}" />
 {% endblock %} {% block content%}
-<main class="container">
-  <h1>JavaScript Quiz</h1>
+<div class="container quiz-container">
+  <h2>JavaScript Quiz</h2>
   <section id="quizPanel">
-    <p id="loading" hidden>Loading…</p> 
-    <p id="error" hidden></p>
-    <p id="progress"></p>
+    <p id="loading" role="status" aria-live="polite" hidden>Loading questions…</p>
+    <p id="success" role="status" aria-live="polite" hidden></p>
+    <p id="error" role="alert" hidden></p>
+    <p id="resultError" role="alert" hidden></p>
+    <p id="progress" aria-live="polite"></p>
     <h2 id="questionText"></h2>
-    <div id="choices"></div>
+    <fieldset id="choices" aria-labelledby="questionText"></fieldset>
     <div class="navigation">
-      <button id="firstBtn" onclick="goFirst()">First</button>
-      <button id="previousBtn" onclick="goPrevious()">Previous</button>
-      <button id="nextBtn" onclick="goNext()">Next</button>
-      <button id="lastBtn" onclick="goLast()">Last</button>
+      <button type="button" id="firstBtn" onclick="goFirst()">First</button>
+      <button type="button" id="previousBtn" onclick="goPrevious()">Previous</button>
+      <button type="button" id="nextBtn" onclick="goNext()">Next</button>
+      <button type="button" id="lastBtn" onclick="goLast()">Last</button>
     </div>
-    <button class="submit" onclick="submitQuiz()">Submit Quiz</button>
+    <button type="button" class="submit" onclick="submitQuiz()">Submit Quiz</button>
   </section>
-  <section id="resultsPanel">
-    <h2>Quiz Results</h2>
-    <p id="scoreText"></p>
+  <section id="resultsPanel" aria-labelledby="resultsHeading" hidden>
+    <h2 id="resultsHeading" tabindex="-1">Quiz Results</h2>
+    <p id="scoreText" role="status" aria-live="polite"></p>
     <p id="percentageText"></p>
     <p id="performanceText"></p>
     <h3>Correction</h3>
     <pre id="correction"></pre>
   </section>
-</main>
+</div>
 <script src="{{ url_for('static', filename='live_quiz.js') }}"></script> 
 {% endblock %}

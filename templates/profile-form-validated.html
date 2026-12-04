@@ -3,7 +3,7 @@
 
 {% macro err(f) %}
   {% if errors.get(f) %}
-    <span class="error">{{ errors[f] }}</span>
+    <span class="error" id="{{ f }}-error" role="alert">{{ errors[f] }}</span>
   {% endif %}
 {% endmacro %}
 
@@ -139,36 +139,15 @@ data.get('major')=='telecommunications' %}selected{% endif
 <fieldset>
 <legend>3. Technical Background</legend>
 
-<label for="skills">Select all areas in which you have experience:</label> <br>
-<input type="checkbox" id="skill_programming" name="skills" value="programming" 
-{% if 'programming' in sel_skills %}checked{% endif %} > Programming <br>
-
-
-<input type="checkbox" id="skill_embedded" name="skills" value="embedded systems" 
-{% if 'embedded systems' in sel_skills %}checked{% endif %} > Embedded Systems <br>
-
-
-<input type="checkbox" id="skill_electronics" name="skills" value="electronics" 
-{% if 'electronics' in sel_skills %}checked{% endif %} > Electronics <br>
-
-<input type="checkbox" id="skill_computer_networks" name="skills" value="computer networks" 
-{% if 'computer networks' in sel_skills %}checked{% endif %} > Computer Networks <br>
-
-
-<input type="checkbox" id="skill_telecommunications" name="skills" value="telecommunications" 
-{% if 'telecommunications' in sel_skills %}checked{% endif %} > Telecommunications <br>
-
-
-<input type="checkbox" id="skill_biomedical" name="skills" value="biomedical instrumentation" 
-{% if 'biomedical instrumentation' in sel_skills %}checked{% endif %} > Biomedical Instrumentation <br>
-
-
-<input type="checkbox" id="skill_ai" name="skills" value="artificial intelligence / machine learning"
-   {% if 'artificial intelligence / machine learning' in sel_skills %}checked{% endif %}> AI <br>
-
-
-<input type="checkbox" id="skill_signal_processing" name="skills" value="signal processing"
-{% if 'signal processing' in sel_skills %}checked{% endif %} >Signal Processing <br>
+<p>Select all areas in which you have experience:</p>
+<label class="checkbox-option" for="skill_programming"><input type="checkbox" id="skill_programming" name="skills" value="programming" {% if 'programming' in sel_skills %}checked{% endif %}> Programming</label><br>
+<label class="checkbox-option" for="skill_embedded"><input type="checkbox" id="skill_embedded" name="skills" value="embedded systems" {% if 'embedded systems' in sel_skills %}checked{% endif %}> Embedded Systems</label><br>
+<label class="checkbox-option" for="skill_electronics"><input type="checkbox" id="skill_electronics" name="skills" value="electronics" {% if 'electronics' in sel_skills %}checked{% endif %}> Electronics</label><br>
+<label class="checkbox-option" for="skill_computer_networks"><input type="checkbox" id="skill_computer_networks" name="skills" value="computer networks" {% if 'computer networks' in sel_skills %}checked{% endif %}> Computer Networks</label><br>
+<label class="checkbox-option" for="skill_telecommunications"><input type="checkbox" id="skill_telecommunications" name="skills" value="telecommunications" {% if 'telecommunications' in sel_skills %}checked{% endif %}> Telecommunications</label><br>
+<label class="checkbox-option" for="skill_biomedical"><input type="checkbox" id="skill_biomedical" name="skills" value="biomedical instrumentation" {% if 'biomedical instrumentation' in sel_skills %}checked{% endif %}> Biomedical Instrumentation</label><br>
+<label class="checkbox-option" for="skill_ai"><input type="checkbox" id="skill_ai" name="skills" value="artificial intelligence / machine learning" {% if 'artificial intelligence / machine learning' in sel_skills %}checked{% endif %}> AI</label><br>
+<label class="checkbox-option" for="skill_signal_processing"><input type="checkbox" id="skill_signal_processing" name="skills" value="signal processing" {% if 'signal processing' in sel_skills %}checked{% endif %}> Signal Processing</label><br>
 
 {{ err('skills') }}
 
@@ -280,8 +259,9 @@ endif %}>MATLAB</option>
 
 </form>
 
-<section id="reviewPanel" class="panel">
-    <h2>Review Your Profile</h2>
+<section id="reviewPanel" class="panel" aria-labelledby="reviewHeading" tabindex="-1">
+    <h2 id="reviewHeading">Review Your Profile</h2>
+    <p id="reviewAnnouncement" class="sr-only" role="status" aria-live="polite"></p>
 
     <div id="reviewContent"></div>
 

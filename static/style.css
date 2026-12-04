@@ -16,7 +16,7 @@
     --color-shadow: rgb(0 0 0 / 20%);
     --color-shadow-strong: rgb(0 0 0 / 28%);
     --color-text: #ffffff;
-    --color-text-dark: #070a0f;
+    --color-text-dark: #000000;
     --color-text-muted: #aab4c3;
     --color-accent: #050505;
     --color-highlight: #7dd3fc;
@@ -65,7 +65,6 @@ body {
     margin: 0;
     display: flex;
     flex-direction: column;
-    overflow-x: hidden;
     color: var(--color-text-dark);
     background:
         radial-gradient(
@@ -86,7 +85,12 @@ body {
     
 }
 
-img,
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
 svg,
 video {
     display: block;
@@ -100,18 +104,71 @@ select {
     font: inherit;
 }
 
+button:focus-visible {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: 3px;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--color-highlight);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 /* Shared layout: mobile */
 
 .container,
-header,
+.site-header,
 nav,
 main,
 footer {
-    width: min(
-        calc(100% - (var(--space-md) * 2)),
-        var(--content-width)
-    );
+    width: 100%;
+    max-width: calc(var(--content-width) + (2 * var(--space-md)));
+    padding-inline: var(--space-md);
     margin-inline: auto;
+}
+
+main .profile {
+    width: 100%;
+    max-width: 53.75rem;
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 20;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    color: var(--color-text-dark);
+    background: var(--color-highlight);
+    border: 2px solid var(--color-text-dark);
+    border-radius: var(--radius-small);
+    transform: translateY(-160%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+main:focus-visible {
+    outline: 2px solid var(--color-highlight);
+    outline-offset: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* Logo */
@@ -171,7 +228,7 @@ footer {
 
 /* Header */
 
-header {
+.site-header {
     position: relative;
     padding: var(--space-lg);
     overflow: hidden;
@@ -183,7 +240,7 @@ header {
     animation: rise-in 700ms 100ms ease-out both;
 }
 /* Create the circle in the header background */
-header::after {
+.site-header::after {
     position: absolute;
     top: -7rem;
     right: -7rem;
@@ -198,7 +255,7 @@ header::after {
 }
 
 
-header h1 {
+.site-header h1 {
     position: relative;
     z-index: 1;
     max-width: 18ch;
@@ -210,13 +267,13 @@ header h1 {
     letter-spacing: -0.055em;
 }
 /* Add a pulsing dot after the header text */
-header h1::after {
+.site-header h1::after {
     content: ".";
     color: var(--color-background);
     animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
-header p {
+.site-header p {
     position: relative;
     z-index: 1;
     max-width: 42rem;
@@ -411,7 +468,10 @@ li {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, var(--card-min-width)), 1fr)
+    );
     gap: var(--space-md);
     list-style: none;
 }
@@ -506,6 +566,14 @@ footer p:last-child {
     margin-bottom: 0;
 }
 
+.form-success {
+    padding: 0.75rem 1rem;
+    color: #dcfce7;
+    background: #14532d;
+    border: 1px solid #4ade80;
+    border-radius: var(--radius-medium);
+}
+
 /* Selection */
 
 ::selection {
@@ -552,14 +620,13 @@ footer p:last-child {
 
 @media (min-width: 48rem) {
     .container,
-    header,
+    .site-header,
     nav,
     main,
     footer {
-        width: min(
-            calc(100% - (var(--space-lg) * 2)),
-            var(--content-width)
-        );
+        width: 100%;
+        max-width: calc(var(--content-width) + (2 * var(--space-lg)));
+        padding-inline: var(--space-lg);
     }
 
     .site-logo {
@@ -576,10 +643,6 @@ footer p:last-child {
     nav li {
         flex: 1 1 auto;
     }
-
-    .weekly-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 /* Desktop: 64rem (normally 1024px) and wider */
@@ -590,16 +653,20 @@ footer p:last-child {
         --space-2xl: 5rem;
     }
 
-    header,
+    .site-header,
     section {
         padding: var(--space-xl);
     }
+}
 
-    .weekly-list {
-        grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, var(--card-min-width)), 1fr)
-        );
+/* Keep the submitted profile readable on narrow phone screens. */
+@media (max-width: 40rem) {
+    body main .profile dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-contact span {
+        white-space: normal;
     }
 }
 
